@@ -173,7 +173,8 @@
       font-weight: bold;
     }
 
-    input {
+    input,
+    .form-group select {
       width: 100%;
       height: 46px;
       padding: 10px 14px;
@@ -185,14 +186,19 @@
       color: var(--text-main);
       outline: none;
       transition: all 0.2s ease;
+    }
+
+    input {
       -webkit-appearance: none;
     }
 
-    input:hover {
+    input:hover,
+    .form-group select:hover {
       border-color: #cbd5e1;
     }
 
-    input:focus {
+    input:focus,
+    .form-group select:focus {
       border-color: var(--primary);
       background: #ffffff;
       box-shadow: 0 0 0 4px rgba(6, 199, 85, 0.12);
@@ -642,6 +648,36 @@
       color: var(--danger);
       border-color: rgba(239, 68, 68, 0.2);
     }
+
+    .order-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .order-pill {
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--border-color);
+      background: #f8fafc;
+      color: var(--text-sub);
+      transition: all 0.15s ease;
+    }
+
+    .order-pill:hover {
+      border-color: #cbd5e1;
+      background: #f1f5f9;
+    }
+
+    .order-pill.active {
+      background: var(--primary-soft);
+      color: #059669;
+      border-color: var(--primary);
+    }
   </style>
 </head>
 <body>
@@ -667,25 +703,41 @@
         <div class="form-group"><label>售票日期 <span class="required">*</span></label><input type="date" id="ticketDate" required></div>
         <div class="form-group"><label>售票時間 <span class="required">*</span></label><input type="time" id="ticketTime" required></div>
         <div class="form-group"><label>售票連結 <span class="required">*</span></label><input type="url" id="ticketLink" placeholder="https://..." required></div>
-        <div class="form-group"><label>訂購張數 <span class="required">*</span></label><input type="number" id="ticketCount" placeholder="例如：2" min="1" required></div>
-
-        <div class="saved-cred-box">
-          <div class="saved-cred-header">
-            <span class="saved-cred-title">🔑 快速選取過去登記過的帳密</span>
-          </div>
-          <div class="saved-cred-row">
-            <select id="savedAccountSelect" onchange="applySavedAccount()">
-              <option value="">-- 選擇過去登記過的帳號密碼 --</option>
-            </select>
-          </div>
+        <div class="form-group">
+          <label>訂購張數 <span class="required">*</span></label>
+          <select id="ticketCount" required>
+            <option value="">請選擇張數</option>
+            <option value="1">1 張</option>
+            <option value="2">2 張</option>
+            <option value="3">3 張</option>
+            <option value="4">4 張</option>
+            <option value="5">5 張</option>
+            <option value="6">6 張</option>
+            <option value="7">7 張</option>
+            <option value="8">8 張</option>
+          </select>
         </div>
 
-        <div class="form-group"><label>平台帳號 <span class="required">*</span></label><input type="text" id="account" placeholder="電子郵件、身分證、電話...等" required></div>
+        <div class="form-group">
+          <label>平台帳號 <span class="required">*</span></label>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <input type="text" id="account" placeholder="電子郵件、身分證、電話...等" required style="flex: 1; min-width: 0;">
+            <button type="button" class="mini-btn" style="height: 46px; border-color: rgba(6, 199, 85, 0.45); background: var(--primary-soft); color: #059669;" onclick="openPastCredsModal()">🔑 選擇歷史帳密</button>
+          </div>
+        </div>
         <div class="form-group"><label>平台密碼 <span class="required">*</span></label><input type="text" id="password" placeholder="登入密碼" required></div>
 
         <div class="section-divider">✏️ 選填欄位</div>
         <div class="form-group"><label>演出日期</label><input type="date" id="eventDate"></div>
-        <div class="form-group"><label>票價區域</label><input type="text" id="ticketArea" placeholder="例如：A區 4800"></div>
+        <div class="form-group">
+          <label>票價區域</label>
+          <input type="text" id="ticketArea" placeholder="例如：A區 4800">
+          <div class="order-pills" id="ticketAreaOrderPills">
+            <button type="button" class="order-pill" data-order="低價位>高價位" onclick="toggleAreaOrder('低價位>高價位')">低價位&gt;高價位</button>
+            <button type="button" class="order-pill" data-order="高價位>低價位" onclick="toggleAreaOrder('高價位>低價位')">高價位&gt;低價位</button>
+            <button type="button" class="order-pill" data-order="隨機" onclick="toggleAreaOrder('隨機')">隨機</button>
+          </div>
+        </div>
         <div class="form-group"><label>優先購票</label><input type="text" id="priorityCode" placeholder="信用卡前N碼、會員代碼..."></div>
 
         <button type="button" id="submitBtn" class="primary-btn" onclick="submitData()">送出表單</button>
@@ -717,6 +769,21 @@
     </div>
   </div>
 
+  <!-- 選擇歷史帳密彈窗 -->
+  <div id="pastCredsModal" class="modal-overlay" onclick="closePastCredsModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>🔑 選擇歷史帳密</h3>
+        <button type="button" class="modal-close" onclick="closePastCredsModal()">✕</button>
+      </div>
+      <div class="form-group" style="margin-bottom: 12px;">
+        <input type="text" id="pastCredsSearchInput" oninput="renderPastCredsList()" placeholder="🔍 搜尋帳號..." style="height: 40px; font-size: 13.5px;">
+      </div>
+      <div id="pastCredsLoadingText" style="display:none; text-align:center; padding: 20px; color: var(--text-muted); font-size: 13px;">載入歷史帳密中...</div>
+      <div id="pastCredsListContainer"></div>
+    </div>
+  </div>
+
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <script>
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwbjjKVDfgjqGNmlbK30tfe-7ybMTYNyJ6820IDMM-CSgjIIY4yx8FckBpjzF1sH7Ac/exec";
@@ -725,14 +792,15 @@
     const STORAGE_KEY_LOCAL_HISTORY = "Muiii_Local_History";
     let allEvents = [];
     let pastCredsCache = [];
+    let visiblePastCredIdxs = new Set();
     let historyItemsCache = [];
     let currentFilter = 'active';
     let pauseRules = [];
+    let selectedAreaOrder = '';
 
     window.addEventListener('hashchange', applyRouteFromHash);
 
     window.onload = async function() {
-      renderSavedAccountSelect();
       loadPauseSettings();
       try {
         await liff.init({ liffId: LIFF_ID });
@@ -778,7 +846,6 @@
     }
 
     document.addEventListener("DOMContentLoaded", function() {
-      renderSavedAccountSelect();
       const el = document.getElementById('ticketDate');
       if (el) {
         el.addEventListener('change', function(e) {
@@ -799,14 +866,15 @@
     }
 
     function buildPastCredsList() {
-      const sorted = [...allEvents].sort((a, b) => {
+      const sortedRemote = [...allEvents].sort((a, b) => {
         const t1 = `${a.ticketDate || ''} ${a.ticketTime || ''}`;
         const t2 = `${b.ticketDate || ''} ${b.ticketTime || ''}`;
         return t2.localeCompare(t1);
       });
+      const combined = [...getLocalHistoryList(), ...sortedRemote];
       const seen = new Set();
       const result = [];
-      for (const ev of sorted) {
+      for (const ev of combined) {
         const acc = (ev.account || '').trim();
         const pwd = (ev.password || '').trim();
         if (!acc || !pwd) continue;
@@ -822,34 +890,87 @@
       return result;
     }
 
-    function renderSavedAccountSelect() {
-      const sel = document.getElementById('savedAccountSelect');
-      if (!sel) return;
+    async function openPastCredsModal() {
+      document.getElementById('pastCredsSearchInput').value = '';
+      visiblePastCredIdxs.clear();
+      document.getElementById('pastCredsModal').classList.add('active');
+
       pastCredsCache = buildPastCredsList();
-      const currentVal = sel.value;
+      renderPastCredsList();
 
-      let html = `<option value="">-- ${pastCredsCache.length > 0 ? '選擇過去登記過的帳號密碼' : '尚無過去登記紀錄'} --</option>`;
-      if (pastCredsCache.length > 0) {
-        html += pastCredsCache.map((item, idx) =>
-          `<option value="${idx}">${escapeHtml(item.account)}${item.ticketDate ? ` (${escapeHtml(item.ticketDate)})` : ''}</option>`
-        ).join('');
-      }
-
-      sel.innerHTML = html;
-      if (currentVal && pastCredsCache[parseInt(currentVal, 10)]) {
-        sel.value = currentVal;
+      if (allEvents.length === 0) {
+        try {
+          const userId = await getUserId();
+          if (userId) {
+            document.getElementById('pastCredsLoadingText').style.display = 'block';
+            const resp = await fetch(`${GAS_WEB_APP_URL}?action=get_events&userId=${encodeURIComponent(userId)}`);
+            const fetched = await resp.json();
+            if (Array.isArray(fetched)) {
+              allEvents = fetched;
+              pastCredsCache = buildPastCredsList();
+              renderPastCredsList();
+            }
+          }
+        } catch (e) {
+          console.warn("讀取歷史帳密失敗：", e);
+        } finally {
+          document.getElementById('pastCredsLoadingText').style.display = 'none';
+        }
       }
     }
 
-    function applySavedAccount() {
-      const sel = document.getElementById('savedAccountSelect');
-      if (!sel || sel.value === '') return;
-      const idx = parseInt(sel.value, 10);
-      const found = pastCredsCache[idx];
-      if (found) {
-        document.getElementById('account').value = found.account;
-        document.getElementById('password').value = found.password;
+    function closePastCredsModal() {
+      document.getElementById('pastCredsModal').classList.remove('active');
+    }
+
+    function togglePastCredPwd(idx) {
+      if (visiblePastCredIdxs.has(idx)) visiblePastCredIdxs.delete(idx);
+      else visiblePastCredIdxs.add(idx);
+      renderPastCredsList();
+    }
+
+    function renderPastCredsList() {
+      const container = document.getElementById('pastCredsListContainer');
+      if (!container) return;
+      const keyword = (document.getElementById('pastCredsSearchInput').value || '').toLowerCase().trim();
+
+      const filtered = pastCredsCache
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => !keyword || item.account.toLowerCase().includes(keyword));
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-msg" style="padding: 24px 0; font-size: 13px;">尚無歷史帳號密碼紀錄</div>`;
+        return;
       }
+
+      container.innerHTML = filtered.map(({ item, idx }) => {
+        const isShown = visiblePastCredIdxs.has(idx);
+        const pwdText = isShown ? escapeHtml(item.password) : '••••••••';
+        const eyeIcon = isShown ? '🙈 隱藏' : '👁️';
+        return `
+          <div class="saved-item">
+            <div class="saved-item-top">
+              <span class="saved-item-label">🔑 ${escapeHtml(item.account)}</span>
+              ${item.ticketDate ? `<span style="font-size:11px; color:var(--text-muted); font-weight:600;">${escapeHtml(item.ticketDate)}</span>` : ''}
+            </div>
+            <div class="saved-item-info" style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px;">
+              <span>🔒 密碼：<strong>${pwdText}</strong></span>
+              <button type="button" class="pwd-toggle-btn" style="margin-left:0; flex-shrink:0;" onclick="togglePastCredPwd(${idx})" title="${isShown ? '隱藏密碼' : '顯示密碼'}">${eyeIcon}</button>
+            </div>
+            <div class="saved-item-actions">
+              <button type="button" class="use-btn" onclick="selectPastCred(${idx})">✅ 套用此組帳密</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectPastCred(idx) {
+      const found = pastCredsCache[idx];
+      if (!found) return;
+      document.getElementById('account').value = found.account;
+      document.getElementById('password').value = found.password;
+      closePastCredsModal();
     }
 
     function saveLastFormData(data) {
@@ -941,7 +1062,6 @@
             const fetched = await resp.json();
             if (Array.isArray(fetched)) {
               allEvents = fetched;
-              renderSavedAccountSelect();
               historyItemsCache = mergeHistoryItems(localItems, allEvents);
               renderHistoryPickerList();
             }
@@ -998,6 +1118,47 @@
       }).join('');
     }
 
+    function toggleAreaOrder(orderVal) {
+      selectedAreaOrder = (selectedAreaOrder === orderVal) ? '' : orderVal;
+      renderAreaOrderButtons();
+    }
+
+    function renderAreaOrderButtons() {
+      const buttons = document.querySelectorAll('#ticketAreaOrderPills .order-pill');
+      buttons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.order === selectedAreaOrder);
+      });
+    }
+
+    function getComposedTicketArea() {
+      const area = document.getElementById('ticketArea').value.trim();
+      if (area && selectedAreaOrder) return `${area}（順序：${selectedAreaOrder}）`;
+      if (!area && selectedAreaOrder) return `順序：${selectedAreaOrder}`;
+      return area || '未指定';
+    }
+
+    function setTicketAreaFields(rawVal) {
+      selectedAreaOrder = '';
+      const str = (rawVal || '').trim();
+      if (!str || str === '未指定') {
+        document.getElementById('ticketArea').value = '';
+        renderAreaOrderButtons();
+        return;
+      }
+      const matchWithArea = str.match(/^(.*?)（順序：(低價位>高價位|高價位>低價位|隨機)）$/);
+      const matchOnlyOrder = str.match(/^順序：(低價位>高價位|高價位>低價位|隨機)$/);
+      if (matchWithArea) {
+        document.getElementById('ticketArea').value = matchWithArea[1].trim();
+        selectedAreaOrder = matchWithArea[2];
+      } else if (matchOnlyOrder) {
+        document.getElementById('ticketArea').value = '';
+        selectedAreaOrder = matchOnlyOrder[1];
+      } else {
+        document.getElementById('ticketArea').value = str;
+      }
+      renderAreaOrderButtons();
+    }
+
     function applyHistoryItem(idx, includeCreds = true) {
       const data = historyItemsCache[idx];
       if (!data) return;
@@ -1010,13 +1171,12 @@
       document.getElementById('ticketLink').value = data.ticketLink || '';
       document.getElementById('ticketCount').value = data.ticketCount || '';
       document.getElementById('eventDate').value = (data.eventDate && data.eventDate !== '未指定') ? data.eventDate : '';
-      document.getElementById('ticketArea').value = (data.ticketArea && data.ticketArea !== '未指定') ? data.ticketArea : '';
+      setTicketAreaFields(data.ticketArea);
       document.getElementById('priorityCode').value = (data.priorityCode && data.priorityCode !== '無') ? data.priorityCode : '';
 
       if (includeCreds) {
         document.getElementById('account').value = data.account || '';
         document.getElementById('password').value = data.password || '';
-        document.getElementById('savedAccountSelect').value = '';
       }
 
       closeHistoryPicker();
@@ -1025,7 +1185,8 @@
     function resetFormFields() {
       document.getElementById('ticketForm').reset();
       document.getElementById('editEventId').value = '';
-      document.getElementById('savedAccountSelect').value = '';
+      selectedAreaOrder = '';
+      renderAreaOrderButtons();
       document.getElementById('submitBtn').innerText = '送出表單';
     }
 
@@ -1125,7 +1286,7 @@
         account: account,
         password: password,
         eventDate: document.getElementById('eventDate').value || "未指定",
-        ticketArea: document.getElementById('ticketArea').value.trim() || "未指定",
+        ticketArea: getComposedTicketArea(),
         priorityCode: document.getElementById('priorityCode').value.trim() || "無"
       };
 
@@ -1162,7 +1323,6 @@
         const fetched = await resp.json();
         if (Array.isArray(fetched)) {
           allEvents = fetched;
-          renderSavedAccountSelect();
         }
       } catch (e) {
         console.warn("背景預載登記列表失敗：", e);
@@ -1189,7 +1349,6 @@
       try {
         const resp = await fetch(`${GAS_WEB_APP_URL}?action=get_events&userId=${encodeURIComponent(userId)}`);
         allEvents = await resp.json();
-        renderSavedAccountSelect();
         document.getElementById('loadingText').style.display = 'none';
         renderList();
       } catch (e) {
@@ -1331,7 +1490,7 @@
       document.getElementById('account').value = ev.account;
       document.getElementById('password').value = ev.password;
       document.getElementById('eventDate').value = (ev.eventDate !== '未指定') ? ev.eventDate : '';
-      document.getElementById('ticketArea').value = (ev.ticketArea !== '未指定') ? ev.ticketArea : '';
+      setTicketAreaFields(ev.ticketArea);
       document.getElementById('priorityCode').value = (ev.priorityCode !== '無') ? ev.priorityCode : '';
       
       document.getElementById('submitBtn').innerText = "儲存修改";
