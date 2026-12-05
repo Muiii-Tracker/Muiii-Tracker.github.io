@@ -410,6 +410,238 @@
       padding: 48px 0;
       font-size: 14.5px;
     }
+
+    .quick-fill-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .quick-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--border-color);
+      background: #f8fafc;
+      color: var(--text-sub);
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .quick-btn:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .quick-btn-primary {
+      background: var(--primary-soft);
+      color: #059669;
+      border-color: rgba(6, 199, 85, 0.35);
+    }
+
+    .quick-btn-primary:hover {
+      background: #d1fae5;
+      border-color: var(--primary);
+    }
+
+    .saved-cred-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .saved-cred-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .saved-cred-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .saved-cred-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .saved-cred-row select {
+      flex: 1;
+      height: 40px;
+      padding: 0 12px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: #ffffff;
+      color: var(--text-main);
+      outline: none;
+      min-width: 0;
+    }
+
+    .saved-cred-row select:focus {
+      border-color: var(--primary);
+    }
+
+    .mini-btn {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--border-color);
+      background: #ffffff;
+      color: var(--text-sub);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .mini-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .save-cred-link {
+      margin-top: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px dashed rgba(6, 199, 85, 0.5);
+      background: rgba(6, 199, 85, 0.06);
+      color: #059669;
+      transition: all 0.15s ease;
+    }
+
+    .save-cred-link:hover {
+      background: var(--primary-soft);
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      color: var(--text-sub);
+    }
+
+    .saved-item {
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fafafc;
+    }
+
+    .saved-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .saved-item-label {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .saved-item-info {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.5;
+      word-break: break-all;
+    }
+
+    .saved-item-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .saved-item-actions button {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: var(--text-sub);
+    }
+
+    .saved-item-actions .use-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .saved-item-actions .del-btn {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.2);
+    }
   </style>
 </head>
 <body>
@@ -424,6 +656,10 @@
     </div>
 
     <div id="viewRegister">
+      <div class="quick-fill-bar">
+        <button type="button" id="btnLoadLastForm" class="quick-btn quick-btn-primary" onclick="openHistoryPicker()">📋 帶入歷史資料</button>
+        <button type="button" class="quick-btn" onclick="resetFormFields()">🧹 清空重填</button>
+      </div>
       <form id="ticketForm">
         <input type="hidden" id="editEventId" value="">
         <div class="section-divider">📌 必填欄位</div>
@@ -432,6 +668,18 @@
         <div class="form-group"><label>售票時間 <span class="required">*</span></label><input type="time" id="ticketTime" required></div>
         <div class="form-group"><label>售票連結 <span class="required">*</span></label><input type="url" id="ticketLink" placeholder="https://..." required></div>
         <div class="form-group"><label>訂購張數 <span class="required">*</span></label><input type="number" id="ticketCount" placeholder="例如：2" min="1" required></div>
+
+        <div class="saved-cred-box">
+          <div class="saved-cred-header">
+            <span class="saved-cred-title">🔑 快速選取過去登記過的帳密</span>
+          </div>
+          <div class="saved-cred-row">
+            <select id="savedAccountSelect" onchange="applySavedAccount()">
+              <option value="">-- 選擇過去登記過的帳號密碼 --</option>
+            </select>
+          </div>
+        </div>
+
         <div class="form-group"><label>平台帳號 <span class="required">*</span></label><input type="text" id="account" placeholder="電子郵件、身分證、電話...等" required></div>
         <div class="form-group"><label>平台密碼 <span class="required">*</span></label><input type="text" id="password" placeholder="登入密碼" required></div>
 
@@ -454,23 +702,47 @@
     </div>
   </div>
 
+  <!-- 帶入歷史資料彈窗 -->
+  <div id="historyModal" class="modal-overlay" onclick="closeHistoryPicker()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>📋 帶入歷史資料</h3>
+        <button type="button" class="modal-close" onclick="closeHistoryPicker()">✕</button>
+      </div>
+      <div class="form-group" style="margin-bottom: 12px;">
+        <input type="text" id="historySearchInput" oninput="renderHistoryPickerList()" placeholder="🔍 搜尋姓名、日期、區域、帳號..." style="height: 40px; font-size: 13.5px;">
+      </div>
+      <div id="historyLoadingText" style="display:none; text-align:center; padding: 20px; color: var(--text-muted); font-size: 13px;">載入歷史紀錄中...</div>
+      <div id="historyListContainer"></div>
+    </div>
+  </div>
+
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <script>
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwbjjKVDfgjqGNmlbK30tfe-7ybMTYNyJ6820IDMM-CSgjIIY4yx8FckBpjzF1sH7Ac/exec";
     const LIFF_ID = "2010930705-qUp1Ao2b";
+    const STORAGE_KEY_LAST_FORM = "Muiii_Last_Form_Data";
+    const STORAGE_KEY_LOCAL_HISTORY = "Muiii_Local_History";
     let allEvents = [];
+    let pastCredsCache = [];
+    let historyItemsCache = [];
     let currentFilter = 'active';
     let pauseRules = [];
 
     window.addEventListener('hashchange', applyRouteFromHash);
 
     window.onload = async function() {
+      renderSavedAccountSelect();
       loadPauseSettings();
       try {
         await liff.init({ liffId: LIFF_ID });
         if (!liff.isLoggedIn()) {
-          liff.login();
-          return;
+          if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+            liff.login();
+            return;
+          }
+        } else {
+          preloadUserEvents();
         }
         applyRouteFromHash();
       } catch (err) {
@@ -506,6 +778,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", function() {
+      renderSavedAccountSelect();
       const el = document.getElementById('ticketDate');
       if (el) {
         el.addEventListener('change', function(e) {
@@ -515,6 +788,246 @@
         });
       }
     });
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildPastCredsList() {
+      const sorted = [...allEvents].sort((a, b) => {
+        const t1 = `${a.ticketDate || ''} ${a.ticketTime || ''}`;
+        const t2 = `${b.ticketDate || ''} ${b.ticketTime || ''}`;
+        return t2.localeCompare(t1);
+      });
+      const seen = new Set();
+      const result = [];
+      for (const ev of sorted) {
+        const acc = (ev.account || '').trim();
+        const pwd = (ev.password || '').trim();
+        if (!acc || !pwd) continue;
+        const key = `${acc}|||${pwd}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        result.push({
+          account: acc,
+          password: pwd,
+          ticketDate: ev.ticketDate || ''
+        });
+      }
+      return result;
+    }
+
+    function renderSavedAccountSelect() {
+      const sel = document.getElementById('savedAccountSelect');
+      if (!sel) return;
+      pastCredsCache = buildPastCredsList();
+      const currentVal = sel.value;
+
+      let html = `<option value="">-- ${pastCredsCache.length > 0 ? '選擇過去登記過的帳號密碼' : '尚無過去登記紀錄'} --</option>`;
+      if (pastCredsCache.length > 0) {
+        html += pastCredsCache.map((item, idx) =>
+          `<option value="${idx}">${escapeHtml(item.account)}${item.ticketDate ? ` (${escapeHtml(item.ticketDate)})` : ''}</option>`
+        ).join('');
+      }
+
+      sel.innerHTML = html;
+      if (currentVal && pastCredsCache[parseInt(currentVal, 10)]) {
+        sel.value = currentVal;
+      }
+    }
+
+    function applySavedAccount() {
+      const sel = document.getElementById('savedAccountSelect');
+      if (!sel || sel.value === '') return;
+      const idx = parseInt(sel.value, 10);
+      const found = pastCredsCache[idx];
+      if (found) {
+        document.getElementById('account').value = found.account;
+        document.getElementById('password').value = found.password;
+      }
+    }
+
+    function saveLastFormData(data) {
+      try {
+        const snapshot = {
+          name: data.name || '',
+          ticketDate: data.ticketDate || '',
+          ticketTime: data.ticketTime || '',
+          ticketLink: data.ticketLink || '',
+          ticketCount: data.ticketCount || '',
+          account: data.account || '',
+          password: data.password || '',
+          eventDate: (data.eventDate && data.eventDate !== '未指定') ? data.eventDate : '',
+          ticketArea: (data.ticketArea && data.ticketArea !== '未指定') ? data.ticketArea : '',
+          priorityCode: (data.priorityCode && data.priorityCode !== '無') ? data.priorityCode : '',
+          savedAt: new Date().toLocaleString('zh-TW', { hour12: false })
+        };
+        localStorage.setItem(STORAGE_KEY_LAST_FORM, JSON.stringify(snapshot));
+
+        const rawHist = localStorage.getItem(STORAGE_KEY_LOCAL_HISTORY);
+        let localHist = rawHist ? JSON.parse(rawHist) : [];
+        if (!Array.isArray(localHist)) localHist = [];
+        localHist = localHist.filter(item =>
+          !(item.ticketDate === snapshot.ticketDate &&
+            item.ticketTime === snapshot.ticketTime &&
+            item.ticketLink === snapshot.ticketLink &&
+            item.account === snapshot.account)
+        );
+        localHist.unshift(snapshot);
+        if (localHist.length > 15) localHist = localHist.slice(0, 15);
+        localStorage.setItem(STORAGE_KEY_LOCAL_HISTORY, JSON.stringify(localHist));
+      } catch (e) {}
+    }
+
+    function getLocalHistoryList() {
+      const result = [];
+      try {
+        const rawHist = localStorage.getItem(STORAGE_KEY_LOCAL_HISTORY);
+        if (rawHist) {
+          const parsed = JSON.parse(rawHist);
+          if (Array.isArray(parsed)) {
+            parsed.forEach(item => result.push({ ...item, _source: 'local' }));
+          }
+        }
+        if (result.length === 0) {
+          const rawLast = localStorage.getItem(STORAGE_KEY_LAST_FORM);
+          if (rawLast) {
+            const lastObj = JSON.parse(rawLast);
+            if (lastObj && lastObj.name) result.push({ ...lastObj, _source: 'local' });
+          }
+        }
+      } catch (e) {}
+      return result;
+    }
+
+    function mergeHistoryItems(localItems, remoteItems) {
+      const merged = [];
+      const seen = new Set();
+      const addItem = (item, source) => {
+        const key = `${item.ticketDate || ''}|${item.ticketTime || ''}|${item.ticketLink || ''}|${item.account || ''}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        merged.push({ ...item, _source: source });
+      };
+      localItems.forEach(item => addItem(item, 'local'));
+      const sortedRemote = [...remoteItems].sort((a, b) => {
+        const t1 = `${a.ticketDate || ''} ${a.ticketTime || ''}`;
+        const t2 = `${b.ticketDate || ''} ${b.ticketTime || ''}`;
+        return t2.localeCompare(t1);
+      });
+      sortedRemote.forEach(item => addItem(item, 'cloud'));
+      return merged;
+    }
+
+    async function openHistoryPicker() {
+      document.getElementById('historySearchInput').value = '';
+      document.getElementById('historyModal').classList.add('active');
+
+      const localItems = getLocalHistoryList();
+      historyItemsCache = mergeHistoryItems(localItems, allEvents);
+      renderHistoryPickerList();
+
+      if (allEvents.length === 0) {
+        try {
+          const userId = await getUserId();
+          if (userId) {
+            document.getElementById('historyLoadingText').style.display = 'block';
+            const resp = await fetch(`${GAS_WEB_APP_URL}?action=get_events&userId=${encodeURIComponent(userId)}`);
+            const fetched = await resp.json();
+            if (Array.isArray(fetched)) {
+              allEvents = fetched;
+              renderSavedAccountSelect();
+              historyItemsCache = mergeHistoryItems(localItems, allEvents);
+              renderHistoryPickerList();
+            }
+          }
+        } catch (e) {
+          console.warn("讀取雲端歷史資料失敗：", e);
+        } finally {
+          document.getElementById('historyLoadingText').style.display = 'none';
+        }
+      }
+    }
+
+    function closeHistoryPicker() {
+      document.getElementById('historyModal').classList.remove('active');
+    }
+
+    function renderHistoryPickerList() {
+      const container = document.getElementById('historyListContainer');
+      const keyword = (document.getElementById('historySearchInput').value || '').toLowerCase().trim();
+
+      const filtered = historyItemsCache
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          if (!keyword) return true;
+          const text = `${item.name || ''} ${item.ticketDate || ''} ${item.ticketTime || ''} ${item.ticketArea || ''} ${item.account || ''} ${item.ticketLink || ''}`.toLowerCase();
+          return text.includes(keyword);
+        });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-msg" style="padding: 24px 0; font-size: 13px;">尚無符合的歷史資料，送出一次表單後即可在此帶入！</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(({ item, idx }) => {
+        const badgeText = item._source === 'local' ? '⚡ 最近填寫' : '☁️ 歷史登記';
+        const areaText = (item.ticketArea && item.ticketArea !== '未指定') ? item.ticketArea : '未指定';
+        return `
+          <div class="saved-item">
+            <div class="saved-item-top">
+              <span class="saved-item-label">${escapeHtml(item.name || '未填姓名')}</span>
+              <span style="font-size:11px; font-weight:700; color:#059669; background:var(--primary-soft); padding:2px 8px; border-radius:20px;">${badgeText}</span>
+            </div>
+            <div class="saved-item-info">
+              <div>⏰ 售票：${escapeHtml(item.ticketDate || '')} ${escapeHtml(item.ticketTime || '')}</div>
+              <div>🎫 張數：${escapeHtml(item.ticketCount || 1)} 張 ｜ 💺 ${escapeHtml(areaText)}</div>
+              <div>🔑 帳號：${escapeHtml(item.account || '未填寫')}</div>
+            </div>
+            <div class="saved-item-actions">
+              <button type="button" class="use-btn" onclick="applyHistoryItem(${idx}, true)">✅ 帶入全部</button>
+              <button type="button" onclick="applyHistoryItem(${idx}, false)">📋 僅帶入活動 (換帳密)</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function applyHistoryItem(idx, includeCreds = true) {
+      const data = historyItemsCache[idx];
+      if (!data) return;
+
+      document.getElementById('editEventId').value = '';
+      document.getElementById('submitBtn').innerText = '送出表單';
+      document.getElementById('name').value = data.name || '';
+      document.getElementById('ticketDate').value = data.ticketDate || '';
+      document.getElementById('ticketTime').value = data.ticketTime || '';
+      document.getElementById('ticketLink').value = data.ticketLink || '';
+      document.getElementById('ticketCount').value = data.ticketCount || '';
+      document.getElementById('eventDate').value = (data.eventDate && data.eventDate !== '未指定') ? data.eventDate : '';
+      document.getElementById('ticketArea').value = (data.ticketArea && data.ticketArea !== '未指定') ? data.ticketArea : '';
+      document.getElementById('priorityCode').value = (data.priorityCode && data.priorityCode !== '無') ? data.priorityCode : '';
+
+      if (includeCreds) {
+        document.getElementById('account').value = data.account || '';
+        document.getElementById('password').value = data.password || '';
+        document.getElementById('savedAccountSelect').value = '';
+      }
+
+      closeHistoryPicker();
+    }
+
+    function resetFormFields() {
+      document.getElementById('ticketForm').reset();
+      document.getElementById('editEventId').value = '';
+      document.getElementById('savedAccountSelect').value = '';
+      document.getElementById('submitBtn').innerText = '送出表單';
+    }
 
     function applyRouteFromHash() {
       const rawHash = window.location.hash.toLowerCase().replace(/^[#\/]+/, '');
@@ -624,6 +1137,8 @@
           body: JSON.stringify(payload)
         });
 
+        saveLastFormData(payload);
+
         if (liff.isInClient()) {
           await liff.sendMessages([{ type: "text", text: "核對資料" }]);
           liff.closeWindow();
@@ -639,23 +1154,48 @@
       }
     }
 
+    async function preloadUserEvents() {
+      try {
+        const userId = await getUserId();
+        if (!userId) return;
+        const resp = await fetch(`${GAS_WEB_APP_URL}?action=get_events&userId=${encodeURIComponent(userId)}`);
+        const fetched = await resp.json();
+        if (Array.isArray(fetched)) {
+          allEvents = fetched;
+          renderSavedAccountSelect();
+        }
+      } catch (e) {
+        console.warn("背景預載登記列表失敗：", e);
+      }
+    }
+
     async function fetchEventList() {
-      document.getElementById('loadingText').style.display = 'block';
-      document.getElementById('listContainer').innerHTML = '';
+      if (allEvents.length > 0) {
+        document.getElementById('loadingText').style.display = 'none';
+        renderList();
+      } else {
+        document.getElementById('loadingText').style.display = 'block';
+        document.getElementById('loadingText').innerText = "載入中...";
+        document.getElementById('listContainer').innerHTML = '';
+      }
 
       const userId = await getUserId();
       if (!userId) {
-        document.getElementById('loadingText').innerText = "無法取得資料，請重新開啟。";
+        document.getElementById('loadingText').style.display = 'block';
+        document.getElementById('loadingText').innerText = "尚未登入 LINE，請透過 LINE 開啟以載入您的登記列表。";
         return;
       }
 
       try {
         const resp = await fetch(`${GAS_WEB_APP_URL}?action=get_events&userId=${encodeURIComponent(userId)}`);
         allEvents = await resp.json();
+        renderSavedAccountSelect();
         document.getElementById('loadingText').style.display = 'none';
         renderList();
       } catch (e) {
-        document.getElementById('loadingText').innerText = "載入失敗，請稍後重試。";
+        if (allEvents.length === 0) {
+          document.getElementById('loadingText').innerText = "載入失敗，請稍後重試。";
+        }
       }
     }
 
