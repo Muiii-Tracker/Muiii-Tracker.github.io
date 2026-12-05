@@ -895,27 +895,38 @@
       visiblePastCredIdxs.clear();
       document.getElementById('pastCredsModal').classList.add('active');
 
+      const loadingEl = document.getElementById('pastCredsLoadingText');
+      const container = document.getElementById('pastCredsListContainer');
+
       pastCredsCache = buildPastCredsList();
-      renderPastCredsList();
+      if (pastCredsCache.length > 0) {
+        loadingEl.style.display = 'none';
+        renderPastCredsList();
+      } else {
+        container.innerHTML = '';
+      }
 
       if (allEvents.length === 0) {
         try {
           const userId = await getUserId();
           if (userId) {
-            document.getElementById('pastCredsLoadingText').style.display = 'block';
+            loadingEl.style.display = 'block';
             const resp = await fetch(`${GAS_WEB_APP_URL}?action=get_events&userId=${encodeURIComponent(userId)}`);
             const fetched = await resp.json();
             if (Array.isArray(fetched)) {
               allEvents = fetched;
               pastCredsCache = buildPastCredsList();
-              renderPastCredsList();
             }
           }
         } catch (e) {
           console.warn("讀取歷史帳密失敗：", e);
         } finally {
-          document.getElementById('pastCredsLoadingText').style.display = 'none';
+          loadingEl.style.display = 'none';
+          renderPastCredsList();
         }
+      } else if (pastCredsCache.length === 0) {
+        loadingEl.style.display = 'none';
+        renderPastCredsList();
       }
     }
 
@@ -1049,28 +1060,39 @@
       document.getElementById('historySearchInput').value = '';
       document.getElementById('historyModal').classList.add('active');
 
+      const loadingEl = document.getElementById('historyLoadingText');
+      const container = document.getElementById('historyListContainer');
       const localItems = getLocalHistoryList();
       historyItemsCache = mergeHistoryItems(localItems, allEvents);
-      renderHistoryPickerList();
+
+      if (historyItemsCache.length > 0) {
+        loadingEl.style.display = 'none';
+        renderHistoryPickerList();
+      } else {
+        container.innerHTML = '';
+      }
 
       if (allEvents.length === 0) {
         try {
           const userId = await getUserId();
           if (userId) {
-            document.getElementById('historyLoadingText').style.display = 'block';
+            loadingEl.style.display = 'block';
             const resp = await fetch(`${GAS_WEB_APP_URL}?action=get_events&userId=${encodeURIComponent(userId)}`);
             const fetched = await resp.json();
             if (Array.isArray(fetched)) {
               allEvents = fetched;
               historyItemsCache = mergeHistoryItems(localItems, allEvents);
-              renderHistoryPickerList();
             }
           }
         } catch (e) {
           console.warn("讀取雲端歷史資料失敗：", e);
         } finally {
-          document.getElementById('historyLoadingText').style.display = 'none';
+          loadingEl.style.display = 'none';
+          renderHistoryPickerList();
         }
+      } else if (historyItemsCache.length === 0) {
+        loadingEl.style.display = 'none';
+        renderHistoryPickerList();
       }
     }
 
