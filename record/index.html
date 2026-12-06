@@ -415,7 +415,8 @@
                             KEY_PLATFORM = keys.find(k => k.includes('平台') || k === '售票平台' || k.includes('網站')) || KEY_PLATFORM;
                             KEY_IMAGE = keys.find(k => k.includes('圖片') || k.includes('截圖') || k.includes('戰報') || k.toLowerCase().includes('proof') || k.toLowerCase().includes('image')) || '圖片';
                         }
-                        allRecords = results.data.filter(item => item[KEY_TITLE] && item[KEY_TITLE].trim() !== '');
+                        const rawList = results.data.filter(item => item[KEY_TITLE] && item[KEY_TITLE].trim() !== '');
+                        allRecords = consolidateRecords(rawList);
                         populateYears(); 
                         populatePlatforms();
                         updateDashboard();
@@ -426,6 +427,34 @@
                 document.getElementById('skeleton-container').classList.add('hidden');
                 document.getElementById('no-results').classList.remove('hidden');
             }
+        }
+
+        function consolidateRecords(list) {
+            const map = new Map();
+            const merged = [];
+            list.forEach(item => {
+                const dateNorm = (item[KEY_DATE] || '').replace(/[\-\/]/g, '.').trim();
+                const titleNorm = (item[KEY_TITLE] || '').trim().toLowerCase();
+                const platformNorm = (item[KEY_PLATFORM] || '').trim().toLowerCase();
+                const key = `${dateNorm}|${titleNorm}|${platformNorm}`;
+
+                if (map.has(key)) {
+                    const target = map.get(key);
+                    const c1 = (target[KEY_COUNT] || '').trim();
+                    const c2 = (item[KEY_COUNT] || '').trim();
+                    if (c2) {
+                        target[KEY_COUNT] = c1 ? `${c1} ${c2}` : c2;
+                    }
+                    if (!(target[KEY_IMAGE] || '').trim() && (item[KEY_IMAGE] || '').trim()) {
+                        target[KEY_IMAGE] = item[KEY_IMAGE];
+                    }
+                } else {
+                    const copy = { ...item };
+                    map.set(key, copy);
+                    merged.push(copy);
+                }
+            });
+            return merged;
         }
 
         function toggleTheme(forceDark) {
